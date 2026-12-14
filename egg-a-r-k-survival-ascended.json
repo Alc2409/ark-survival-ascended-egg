@@ -2,11 +2,11 @@
     "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL",
     "meta": {
         "version": "PLCN_v3",
-        "update_url": "https://raw.githubusercontent.com/pelican-eggs/games-steamcmd/refs/heads/main/ark_survival_ascended/egg-a-r-k--survival-ascended.json"
+        "update_url": "https://raw.githubusercontent.com/Alc2409/ark-survival-ascended-egg/master/egg-a-r-k-survival-ascended.json"
     },
-    "exported_at": "2026-12-14T22:22:24+00:00",
+    "exported_at": "2026-12-14T22:39:00+00:00",
     "name": "ARK: Survival Ascended",
-    "author": "blood@darkartsgaming.com",
+    "author": "Alcimar leal Do nascimento",
     "uuid": "e9a600eb-3f06-44bf-bcbc-47fe70fa774e",
     "description": "ARK is reimagined from the ground-up into the next-generation of video game technology with Unreal Engine 5! Form a tribe, tame & breed hundreds of unique dinosaurs and primeval creatures, explore, craft, build, and fight your way to the top of the food-chain. Your new world awaits!",
     "icon": null,
