@@ -4,7 +4,7 @@
         "version": "PLCN_v3",
         "update_url": "https://raw.githubusercontent.com/Alc2409/ark-survival-ascended-egg/master/egg-a-r-k-survival-ascended.json"
     },
-    "exported_at": "2026-12-14T22:39:00+00:00",
+    "exported_at": "2026-12-14T22:45:00+00:00",
     "name": "ARK: Survival Ascended",
     "author": "Alc2409",
     "uuid": "e9a600eb-3f06-44bf-bcbc-47fe70fa774e",
@@ -21,7 +21,7 @@
     },
     "file_denylist": [],
     "startup_commands": {
-        "Default": "rmv() { echo \"stopping server\"; rcon -t rcon -a 127.0.0.1:${RCON_PORT} -p ${ARK_ADMIN_PASSWORD} KeepAlive && rcon -t rcon -a 127.0.0.1:${RCON_PORT} -p ${ARK_ADMIN_PASSWORD} DoExit && wait ${ARK_PID}; echo \"Server Closed\"; exit; }; trap rmv 15 2; proton run ./ShooterGame/Binaries/Win64/ArkAscendedServer.exe {{SERVER_MAP}}?DifficultyOffset={{DIFFICULTY_OFFSET}}?OverrideOfficialDifficulty={{OVERRIDE_OFFICIAL_DIFFICULTY}}?listen?MaxPlayers={{MAX_PLAYERS}}?SessionName=\\\"{{SESSION_NAME}}\\\"?Port={{SERVER_PORT}}?RCONPort={{RCON_PORT}}?RCONEnabled=True$( [  \"$SERVER_PVE\" == \"0\" ] || printf %s '?ServerPVE=True' )?ServerPassword=\"{{SERVER_PASSWORD}}\"{{ARGS_PARAMS}}?ServerAdminPassword=\"{{ARK_ADMIN_PASSWORD}}\" -WinLiveMaxPlayers={{MAX_PLAYERS}} -oldconsole -servergamelog $( [ -z \"$MOD_IDS\" ] || printf %s ' -mods=' $MOD_IDS )$( [ \"$BATTLE_EYE\" == \"1\" ] || printf %s ' -NoBattlEye' ) -Port={{SERVER_PORT}} {{ARGS_FLAGS}} & ARK_PID=$! ; tail -c0 -F ./ShooterGame/Saved/Logs/ShooterGame.log --pid=$ARK_PID & until echo \"waiting for rcon connection...\"; (rcon -t rcon -a 127.0.0.1:${RCON_PORT} -p ${ARK_ADMIN_PASSWORD})<&0 & wait $!; do sleep 5; done"
+        "Default": "SERVER_MAP=TheIsland_WP; if [ \"${MAP_THE_ISLAND}\" == \"1\" ]; then SERVER_MAP=TheIsland_WP; elif [ \"${MAP_THE_CENTER}\" == \"1\" ]; then SERVER_MAP=TheCenter_WP; elif [ \"${MAP_SCORCHED_EARTH}\" == \"1\" ]; then SERVER_MAP=ScorchedEarth_WP; elif [ \"${MAP_RAGNAROK}\" == \"1\" ]; then SERVER_MAP=Ragnarok_WP; elif [ \"${MAP_ABERRATION}\" == \"1\" ]; then SERVER_MAP=Aberration_WP; elif [ \"${MAP_EXTINCTION}\" == \"1\" ]; then SERVER_MAP=Extinction_WP; elif [ \"${MAP_VALGUERO}\" == \"1\" ]; then SERVER_MAP=Valguero_WP; elif [ \"${MAP_GENESIS}\" == \"1\" ]; then SERVER_MAP=Genesis_WP; elif [ \"${MAP_ASTRAEOS}\" == \"1\" ]; then SERVER_MAP=Astraeos_WP; elif [ \"${MAP_AQUATICA}\" == \"1\" ]; then SERVER_MAP=Aquatica; elif [ \"${MAP_LOST_COLONY}\" == \"1\" ]; then SERVER_MAP=LostColony_WP; elif [ \"${MAP_CLUB_ARK}\" == \"1\" ]; then SERVER_MAP=BobsMissions_WP; fi; rmv() { echo \"stopping server\"; rcon -t rcon -a 127.0.0.1:${RCON_PORT} -p ${ARK_ADMIN_PASSWORD} KeepAlive && rcon -t rcon -a 127.0.0.1:${RCON_PORT} -p ${ARK_ADMIN_PASSWORD} DoExit && wait ${ARK_PID}; echo \"Server Closed\"; exit; }; trap rmv 15 2; proton run ./ShooterGame/Binaries/Win64/ArkAscendedServer.exe $SERVER_MAP?DifficultyOffset={{DIFFICULTY_OFFSET}}?OverrideOfficialDifficulty={{OVERRIDE_OFFICIAL_DIFFICULTY}}?listen?MaxPlayers={{MAX_PLAYERS}}?SessionName=\\\"{{SESSION_NAME}}\\\"?Port={{SERVER_PORT}}?RCONPort={{RCON_PORT}}?RCONEnabled=True$( [  \"$SERVER_PVE\" == \"0\" ] || printf %s '?ServerPVE=True' )?ServerPassword=\"{{SERVER_PASSWORD}}\"{{ARGS_PARAMS}}?ServerAdminPassword=\"{{ARK_ADMIN_PASSWORD}}\" -WinLiveMaxPlayers={{MAX_PLAYERS}} -oldconsole -servergamelog $( [ -z \"$MOD_IDS\" ] || printf %s ' -mods=' $MOD_IDS )$( [ \"$BATTLE_EYE\" == \"1\" ] || printf %s ' -NoBattlEye' ) -Port={{SERVER_PORT}} {{ARGS_FLAGS}} & ARK_PID=$! ; tail -c0 -F ./ShooterGame/Saved/Logs/ShooterGame.log --pid=$ARK_PID & until echo \"waiting for rcon connection...\"; (rcon -t rcon -a 127.0.0.1:${RCON_PORT} -p ${ARK_ADMIN_PASSWORD})<&0 & wait $!; do sleep 5; done"
     },
     "config": {
         "files": "{\n    \"ShooterGame\\/Saved\\/Config\\/WindowsServer\\/GameUserSettings.ini\": {\n        \"parser\": \"file\",\n        \"find\": {\n            \"MaxPlayers=\": \"MaxPlayers={{server.environment.MAX_PLAYERS}}\",\n            \"ServerAdminPassword=\": \"ServerAdminPassword={{server.environment.ARK_ADMIN_PASSWORD}}\"\n        }\n    }\n}",
@@ -37,6 +37,162 @@
         }
     },
     "variables": [
+        {
+            "name": "Map: The Island",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: TheIsland_WP.",
+            "env_variable": "MAP_THE_ISLAND",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 1
+        },
+        {
+            "name": "Map: The Center",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: TheCenter_WP.",
+            "env_variable": "MAP_THE_CENTER",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 2
+        },
+        {
+            "name": "Map: Scorched Earth",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: ScorchedEarth_WP.",
+            "env_variable": "MAP_SCORCHED_EARTH",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 3
+        },
+        {
+            "name": "Map: Ragnarok",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Ragnarok_WP.",
+            "env_variable": "MAP_RAGNAROK",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 4
+        },
+        {
+            "name": "Map: Aberration",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Aberration_WP.",
+            "env_variable": "MAP_ABERRATION",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 5
+        },
+        {
+            "name": "Map: Extinction",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Extinction_WP.",
+            "env_variable": "MAP_EXTINCTION",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 6
+        },
+        {
+            "name": "Map: Valguero",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Valguero_WP.",
+            "env_variable": "MAP_VALGUERO",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 7
+        },
+        {
+            "name": "Map: Genesis Part 1",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Genesis_WP.",
+            "env_variable": "MAP_GENESIS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 8
+        },
+        {
+            "name": "Map: Astraeos",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Astraeos_WP.",
+            "env_variable": "MAP_ASTRAEOS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 9
+        },
+        {
+            "name": "Map: Aquatica",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: Aquatica.",
+            "env_variable": "MAP_AQUATICA",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 10
+        },
+        {
+            "name": "Map: Lost Colony",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: LostColony_WP.",
+            "env_variable": "MAP_LOST_COLONY",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 11
+        },
+        {
+            "name": "Map: Club ARK",
+            "description": "Enable this map for the server. If more than one map is enabled, the first enabled map in this list is used. Internal map name: BobsMissions_WP. Requires Club ARK mod 1005639.",
+            "env_variable": "MAP_CLUB_ARK",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "boolean"
+            ],
+            "sort": 12
+        },
         {
             "name": "Additional Arguments (FLAGS)",
             "description": "flags (-UseBattleEye) are supported here without them touching. (i.e): -crossplay -mods=1234,1235,1236",
@@ -160,20 +316,6 @@
                 "max:128"
             ],
             "sort": 8
-        },
-        {
-            "name": "Server Map",
-            "description": "Available Maps: TheIsland_WP, TheCenter_WP, ScorchedEarth_WP, Ragnarok_WP, Aberration_WP, Extinction_WP, Valguero_WP, Genesis_WP, Astraeos_WP, Aquatica, LostColony_WP, BobsMissions_WP (requires Club ARK mod 1005639).",
-            "env_variable": "SERVER_MAP",
-            "default_value": "TheIsland_WP",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": [
-                "required",
-                "string",
-                "max:64"
-            ],
-            "sort": 1
         },
         {
             "name": "Server Name",
