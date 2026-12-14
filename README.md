@@ -10,7 +10,7 @@ Mapas incluídos: The Island, The Center, Scorched Earth, Ragnarok, Aberration, 
 
 ## Seleção de mapas
 
-Os mapas agora aparecem como variáveis booleanas (checkboxes) no painel. Ative apenas um mapa por vez; se mais de um estiver ativo, o primeiro da lista será utilizado.
+O egg usa uma única variável `SERVER_MAP` com uma lista de mapas permitidos. No Pelican, os valores da regra `in:` aparecem como opções para seleção, sem necessidade de digitar o nome manualmente.
 
 ## Dificuldade dos dinos selvagens
 
